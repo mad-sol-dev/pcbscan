@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pcbscan"
+version = "0.3.0"
+description = "Turn scanned PCB copper into KiCad tracks: live parameter tuning, masking, lines and arcs, nets"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "mad-sol-dev" }]
+keywords = ["kicad", "pcb", "reverse-engineering", "image-processing"]
+dependencies = [
+  "numpy",
+  "scipy",
+  "scikit-image",
+  "opencv-python-headless",
+  "pillow",
+  "PySide6",
+]
+
+[project.urls]
+Repository = "https://github.com/mad-sol-dev/pcbscan"
+
+[project.scripts]
+pcbscan = "pcbscan.cli:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["pcbscan"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
